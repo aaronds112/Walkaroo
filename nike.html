@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nike Air Force 1 - Walkraroo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="nike.css">
+</head>
+<body>
+
+
+<a href="products.html" class="back-btn">← Back to Products</a>
+
+<div class="detail-container">
+
+
+    <div class="product-image">
+        <img src="https://i.pinimg.com/736x/d8/25/d1/d825d1b89c90bfc78519eb0b74582ec1.jpg" alt="Nike Air Force 1">
+    </div>
+
+    <div class="product-info">
+        <h1>Nike Air Force 1</h1>
+        <h2>₹5,999</h2>
+        <p>
+            The Nike Air Force 1 is a classic street-style sneaker featuring premium leather upper,
+            cushioned sole for comfort, and durable rubber outsole. Perfect for everyday wear
+            and casual styling.
+        </p>
+
+  
+        <button class="add-cart-btn"
+            onclick="addToCart('Nike Air Force 1', 5999, 'https://i.pinimg.com/736x/d8/25/d1/d825d1b89c90bfc78519eb0b74582ec1.jpg')">
+            Add to Cart
+        </button>
+    </div>
+
+</div>
+
+<script>
+function addToCart(name, price, image) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push({ name, price, image, quantity: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(name + " has been added to your cart!");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products - Walkraroo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="products.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="navbar">
+        <div class="logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLAOxESBpLvp4wYrrdET6b3csMDZbRMDdUKA&s" width="125">
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact2.html">Contact</a></li>
+                <li><a href="acc.html">Account</a></li>
+                <li><a href="cart.html">Cart 🛒</a></li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<div class="small-container">
+    <h2 class="title">All Products</h2>
+
+    <div class="row">
+
+      
+        <div class="col-4">
+            <a href="nike.html">
+                <img src="https://i.pinimg.com/736x/d8/25/d1/d825d1b89c90bfc78519eb0b74582ec1.jpg">
+            </a>
+            <h4>Nike Air Force 1</h4>
+            <p>₹5,999</p>
+            <button class="button"
+                onclick="addToCart('Nike Air Force 1', 5999, 'photos/s14.jpg')">
+                Add to Cart
+            </button>
+        </div>
+
+      
+        <div class="col-4">
+            <a href="adidas.html">
+                <img src="https://i.pinimg.com/736x/1a/8a/e8/1a8ae85f1c56c2ef995634bcdf99cacd.jpg">
+            </a>
+            <h4>Adidas Samba</h4>
+            <p>₹4,499</p>
+            <button class="button"
+                onclick="addToCart('Adidas Samba', 4499, 'https://i.pinimg.com/736x/1a/8a/e8/1a8ae85f1c56c2ef995634bcdf99cacd.jpg')">
+                Add to Cart
+            </button>
+        </div>
+
+      
+        <div class="col-4">
+            <img src="https://i.pinimg.com/1200x/46/8f/fc/468ffc9bc739ebef9ca72cb9c75920c9.jpg">
+            <h4>Puma Avant</h4>
+            <p>₹3,999</p>
+            <button class="button"
+                onclick="addToCart('Puma Avant', 3999, 'https://i.pinimg.com/1200x/46/8f/fc/468ffc9bc739ebef9ca72cb9c75920c9.jpg')">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="col-4">
+            <img src="https://i.pinimg.com/1200x/99/dd/cd/99ddcd7925337a2a28f51b7c628271cf.jpg">
+            <h4>Reebok Runner</h4>
+            <p>₹2,799</p>
+            <button class="button"
+                onclick="addToCart('Reebok Runner', 2799, 'https://i.pinimg.com/1200x/99/dd/cd/99ddcd7925337a2a28f51b7c628271cf.jpg')">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="col-4">
+            <img src="https://i.pinimg.com/736x/50/8a/43/508a4312a0795831c6df08cb085fd96f.jpg">
+            <h4>RedTape</h4>
+            <p>₹3,499</p>
+            <button class="button"
+                onclick="addToCart('RedTape', 3499, 'https://i.pinimg.com/736x/50/8a/43/508a4312a0795831c6df08cb085fd96f.jpg')">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="col-4">
+            <img src="https://i.pinimg.com/736x/c7/20/6c/c7206cf986cbd52de0bf6aa975e8eff0.jpg">
+            <h4>Adidas Ultraboost</h4>
+            <p>₹6,999</p>
+            <button class="button"
+                onclick="addToCart('Adidas Ultraboost', 6999, 'https://i.pinimg.com/736x/c7/20/6c/c7206cf986cbd52de0bf6aa975e8eff0.jpg')">
+                Add to Cart
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function addToCart(name, price, image) {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push({ name, price, image, quantity: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Item added to cart!");
+}
+</script>
+
+</body>
+</html>
